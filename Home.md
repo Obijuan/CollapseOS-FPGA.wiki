@@ -116,5 +116,14 @@ Enviando relleno...
 Done!
 ```
 
+### Ensamblador de Collapse
+
+Ahora vamos a probar el ensamblador de Collapse, ejecutado en Linux. Vamos a ver si funciona primero
+
+En el fichero collapse/doc/load-run-code.md vemos un ejemplo de cómo usar el ensamblador:
+
+```
+zasm < tosend.asm > tosend.bin
+```
 
 
