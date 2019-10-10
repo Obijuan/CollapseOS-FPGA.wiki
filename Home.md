@@ -36,4 +36,7 @@ obijuan@Dagobah:~/develop/collapseos/tools/emul/shell$
 ```
 Todavía no estoy familiarizado con los comandos, pero he visto que peek 1 es para volcar un byte, al que apunta el puntero actual de memoria (que creo que es 0 al inicio)
 
+La ayuda de la shell se encuentra en **collapseos/doc/shell.md**
+
+
 
