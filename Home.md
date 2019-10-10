@@ -38,5 +38,39 @@ Todavía no estoy familiarizado con los comandos, pero he visto que peek 1 es pa
 
 La ayuda de la shell se encuentra en **collapseos/doc/shell.md**
 
+* El puntero de memoria (memptr) es de 16 bits y por defecto vale 0x0000. Se cambia de valor con el comando mptr y el valor hexadecimal de la nueva dirección. Al invocarlo imprime su valor, como confirmación de que ha funcionado ok
+
+```
+> mptr 42ff
+42FF
+>
+```
+* Peek permite visualizar la memoria, apuntada por mptr. Se le pasa como parámetro el número de bytes a leer
+
+```
+> mptr 0040
+0040
+> peek 2
+5803
+>
+```
+
+* Poke hace que todo lo recibido por la consola se guarde en la memoria
+
+```
+> mptr 5000
+5000
+> peek 10
+00000000000000000000000000000000
+> poke 5
+> peek 5
+68656C6C6F
+>
+```
+
+Al introducir poke 5 se queda esperando hasta recibir los 5 bytes por la consola
+
+* call: Llama a la rutina apuntada por memptr, y pone A y HL a los valores pasados como argumentos (por defecto a 0)
+
 
 
