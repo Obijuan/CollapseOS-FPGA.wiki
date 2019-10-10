@@ -8,7 +8,7 @@ Este es un primer roadmap. Todavía tengo mucho que aprender
 
 - [x] Poner en marcha las herramientas de Collapse para sistemas modernos
 - [ ] Ensamblar un programa hola mundo en el emulador. Comprobar que va
-- [ ] Generar el ejecutable del hola mundo con el zasm del Collapse y cargarlo en la FPGA
+- [x] Generar el ejecutable del hola mundo con el zasm del Collapse y cargarlo en la FPGA
 - [ ] Convertir el hola mundo en una "app" de Collapse, usando sus constantes y su estructura
 - [ ] Implementnar la rutina PutC para enviar un carácter por el puerto serie
 - [ ] Enganchar ese utC con las rutinas del sistema de collapse (stdio)
