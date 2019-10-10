@@ -72,5 +72,35 @@ Al introducir poke 5 se queda esperando hasta recibir los 5 bytes por la consola
 
 * call: Llama a la rutina apuntada por memptr, y pone A y HL a los valores pasados como argumentos (por defecto a 0)
 
+### Ensamblador
+
+En la Alhambra II tenemos el sistema del Z80, con el puerto de los LEDs y la UART. El programa de prueba que tenemos es el que saca un valor por los LEDs:
+
+```asm
+;-- Sacar un valor por los leds
+
+PORT_LEDS: equ 0x40  ;--Direccion del puerto de los LEDs
+VALOR: equ 0xAA  ;-- Valor a sacar en los LEDs
+
+    org 0x0000
+
+    ;-- Cargar el valor en el registro A
+    ld	A, VALOR
+
+    ;-- Escribir el valor en puerto de los LEDs
+  	out	(PORT_LEDS), A
+
+    ;-- Terminar. El procesador se para
+    halt
+```
+
+Lo ensamblamos con la **herramienta de GNU** para ver que funciona, y ver su **código máquina**:
+
+```
+$ z80asm -o leds-on.bin leds-on.s
+$ hd leds-on.bin 
+00000000  3e aa d3 40 76                                    |>..@v|
+00000005
+```
 
 
