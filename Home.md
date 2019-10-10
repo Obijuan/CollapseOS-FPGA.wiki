@@ -125,5 +125,11 @@ En el fichero collapse/doc/load-run-code.md vemos un ejemplo de cómo usar el en
 ```
 zasm < tosend.asm > tosend.bin
 ```
+El ensamblador lo he compiado en el directorio .local/bin, que está en el path:
+
+```
+obijuan@Dagobah:~/develop/collapseos/tools/emul/zasm$ cp zasm $HOME/.local/bin
+```
+
 
 
