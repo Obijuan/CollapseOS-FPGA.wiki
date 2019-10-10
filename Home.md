@@ -6,4 +6,16 @@ El usuario erchache2000 en [twitter](https://twitter.com/erchache2000/status/118
 
 Este es un primer roadmap. Todavía tengo mucho que aprender
 
--[ ] hola
+- [ ] Poner en marcha las herramientas de Collapse para sistemas modernos
+- [ ] Ensamblar un programa hola mundo en el emulador. Comprobar que va
+- [ ] Generar el ejecutable del hola mundo con el zasm del Collapse y cargarlo en la FPGA
+- [ ] Convertir el hola mundo en una "app" de Collapse, usando sus constantes y su estructura
+- [ ] Implementnar la rutina PutC para enviar un carácter por el puerto serie
+- [ ] Enganchar ese utC con las rutinas del sistema de collapse (stdio)
+- [ ] Hacer GetC (no bloqueante), sin buffer. Si hay carácter disponible se lee, si no se indica que NO hay
+- [ ] Enganchar con la shell de colapse... ¡¡Probar!!
+- [ ] Probar a cargar ficheros.bin externos, y ejecutarlos (ledp, etc...)
+- [ ] Cabe el ensamblador? Meterlo!
+- [ ] ¿Ensamblar un ledp desde collapse, cargarlo y ejecutarlo? Sería posible?
+
+
