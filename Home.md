@@ -9,7 +9,7 @@ Este es un primer roadmap. Todavía tengo mucho que aprender
 - [x] Poner en marcha las herramientas de Collapse para sistemas modernos
 - [ ] Ensamblar un programa hola mundo en el emulador. Comprobar que va
 - [x] Generar el ejecutable del hola mundo con el zasm del Collapse y cargarlo en la FPGA
-- [ ] Convertir el hola mundo en una "app" de Collapse, usando sus constantes y su estructura
+- [x] Convertir el hola mundo en una "app" de Collapse, usando sus constantes y su estructura
 - [ ] Implementnar la rutina PutC para enviar un carácter por el puerto serie
 - [ ] Enganchar ese utC con las rutinas del sistema de collapse (stdio)
 - [ ] Hacer GetC (no bloqueante), sin buffer. Si hay carácter disponible se lee, si no se indica que NO hay
@@ -166,5 +166,54 @@ Done!
 
 
 ### App Hola mundo de collapse
+
+No es realmente una app de collapse, pero es el ejemplo del encendido de los LEDs siguiente la terminología de colapse:
+
+```asm
+;-- Vamos a dividir el soc FPGA en 8K ROM + 8K RAM
+;-- ROM: 0000 - 1FFF
+;-- RAM: 2000 - 3FFF
+.equ	RAMSTART	0x2000
+.equ	RAMEND		0x3FFF
+
+;-- Puerto de los LEDs
+.equ LEDS 0x40
+
+  ;-- Arranca en la direccion 0
+  jr init
+
+;-- Interrupciones aqui... si las hubiese
+
+  ;-- Inicializacion
+init:
+
+  ; Inicializar pila
+  ld hl, RAMEND
+  ld sp, hl
+
+  ;-- Inicializacion de modulos
+
+  jp mainLoop
+
+  ;-- Carga de modulos
+
+
+  ;-- Bucle principal
+mainLoop:
+
+    ;-- Sacar un valor por A
+    ;-- Prueba de que la pila va bien
+    ld A, 0xAA
+    call showleds
+
+    halt
+
+;-- Mostrar por los LEDs el registro A
+showleds:
+    out (LEDS), A
+    ret
+```
+
+Este programa se ensambla y se carga ok! :-)
 
 TODO
