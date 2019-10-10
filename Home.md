@@ -130,6 +130,39 @@ El ensamblador lo he compiado en el directorio .local/bin, que está en el path:
 ```
 obijuan@Dagobah:~/develop/collapseos/tools/emul/zasm$ cp zasm $HOME/.local/bin
 ```
+Voy a ensamblar el programa del leds-on.s pero la versión para collapse:
+
+```
+ld	A, 0xAA
+out	(0x40), A
+halt
+```
+
+Desde la consola ejecutamos:
+
+```
+obijuan@Dagobah:~/develop/CollapseOS-FPGA/test$ zasm < leds-on.s > leds-on.bin
+obijuan@Dagobah:~/develop/CollapseOS-FPGA/test$ hd leds-on.bin 
+00000000  3e aa d3 40 76                                    |>..@v|
+00000005
+```
+¡Se ha ensamblado! ¡Y el binario es el mismo!!!!
+
+El z80-loader.py lo tengo en el path, por lo que probamos a cargarlo:
+
+```
+obijuan@Dagobah:~/develop/CollapseOS-FPGA/test$ z80-loader.py leds-on.bin 
+Fichero a cargar: leds-on.bin
+Tamano ROM: 16384
+Tamano programa: 5
+3E AA D3 40 76
+Puerto serie: /dev/ttyUSB1
+Cargando programa...
+Enviando relleno...
+Done!
+```
+
+¡¡FUNCIONA!! He ensamblador el hola mundo con las herramientas de colapse y lo he cargado en hardware real!!!
 
 
 
