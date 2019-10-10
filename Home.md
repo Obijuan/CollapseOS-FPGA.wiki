@@ -18,4 +18,22 @@ Este es un primer roadmap. Todavía tengo mucho que aprender
 - [ ] Cabe el ensamblador? Meterlo!
 - [ ] ¿Ensamblar un ledp desde collapse, cargarlo y ejecutarlo? Sería posible?
 
+En la **carpeta tools** de collapse, se encuentran las herramientas para generar ejecutables desde un sistem operativo moderno (no desde dentro del propio collapse)
+
+Dentro de tools/emu hay un Readme que te indica cómo compilar estas herramientas. He seguido los pasos y está todo OK
+
+Ahora desde **tools/emul/shell** podemos arrancar la shell de colapse (que en realidad se está ejecutando en el emulador)
+
+```
+obijuan@Dagobah:~/develop/collapseos/tools/emul/shell$ ./shell 
+Initializing filesystem
+sh: 1: ../cfspack/cfspack: not found
+Collapse OS
+> peek 1
+C3
+> 
+obijuan@Dagobah:~/develop/collapseos/tools/emul/shell$ 
+```
+Todavía no estoy familiarizado con los comandos, pero he visto que peek 1 es para volcar un byte, al que apunta el puntero actual de memoria (que creo que es 0 al inicio)
+
 
