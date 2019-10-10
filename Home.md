@@ -102,5 +102,19 @@ $ hd leds-on.bin
 00000000  3e aa d3 40 76                                    |>..@v|
 00000005
 ```
+Lo **cargamos en el Z80** para comprobar que funciona bien:
+
+```
+$ ./z80-loader.py leds-on.bin 
+Fichero a cargar: leds-on.bin
+Tamano ROM: 16384
+Tamano programa: 5
+3E AA D3 40 76
+Puerto serie: /dev/ttyUSB1
+Cargando programa...
+Enviando relleno...
+Done!
+```
+
 
 
