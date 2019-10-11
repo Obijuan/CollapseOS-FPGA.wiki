@@ -10,9 +10,9 @@ Este es un primer roadmap. Todavía tengo mucho que aprender
 - [ ] Ensamblar un programa hola mundo en el emulador. Comprobar que va
 - [x] Generar el ejecutable del hola mundo con el zasm del Collapse y cargarlo en la FPGA
 - [x] Convertir el hola mundo en una "app" de Collapse, usando sus constantes y su estructura
-- [ ] Implementnar la rutina PutC para enviar un carácter por el puerto serie
-- [ ] Enganchar ese utC con las rutinas del sistema de collapse (stdio)
-- [ ] Hacer GetC (no bloqueante), sin buffer. Si hay carácter disponible se lee, si no se indica que NO hay
+- [x] Implementnar la rutina PutC para enviar un carácter por el puerto serie
+- [x] Enganchar ese PutC con las rutinas del sistema de collapse (stdio)
+- [x] Hacer GetC (no bloqueante), sin buffer. Si hay carácter disponible se lee, si no se indica que NO hay
 - [ ] Enganchar con la shell de colapse... ¡¡Probar!!
 - [ ] Probar a cargar ficheros.bin externos, y ejecutarlos (ledp, etc...)
 - [ ] Cabe el ensamblador? Meterlo!
@@ -215,5 +215,11 @@ showleds:
 ```
 
 Este programa se ensambla y se carga ok! :-)
+
+## Jueves, 2019-Oct-11
+
+Ya tengo funcionado stdioPutC y stdioGetC... pero al probar con la shell hay muchos problemas. ¡No funciona bien! Es parecido a lo que me pasaba en el z80 con intérprete de basic... ya estoy dudando de si es un fallo en el Z80 de icestudio...
+
+
 
 TODO
